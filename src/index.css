@@ -20,8 +20,9 @@
   --sd-plum: #3B0E50;
   --sd-cloud: #D6F2C8;
   --sd-lamp: #F47215;
-  /* Title letters: purple words, leaf-green shadow (his note, card p1-push3) */
-  --sd-title-fill: #A855F7;
+  /* Title letters: leaf-green words, purple shadow (card p1-colours, B) */
+  --sd-title-fill: #4ADE80;
+  --sd-title-shadow: #A855F7;
 
   --sd-surface: #1A1030;
   --sd-plum-hi: #5A2A7A;
@@ -58,7 +59,7 @@
 }
 
 @layer components {
-  /* Title letters: purple fill, plum outline, leaf-green drop shadow */
+  /* Title letters: leaf-green fill, plum outline, purple drop shadow */
   .sd-title {
     font-family: 'Permanent Marker', system-ui, sans-serif;
     font-weight: 400;
@@ -67,7 +68,7 @@
     color: var(--sd-title-fill);
     -webkit-text-stroke: 2px var(--sd-plum);
     paint-order: stroke fill;
-    text-shadow: 0 4px 0 var(--sd-leaf), 0 6px 0 var(--sd-plum);
+    text-shadow: 0 4px 0 var(--sd-title-shadow), 0 6px 0 var(--sd-plum);
   }
 
   /* Small card titles take the project's own colour */
