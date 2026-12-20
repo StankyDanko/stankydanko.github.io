@@ -260,7 +260,7 @@ export function ZenoTypeDemo() {
         </div>
       </div>
 
-      {/* AI shimmer CSS */}
+      {/* Shimmer CSS */}
       <style>{`
         @keyframes zenotype-shimmer {
           0% { background-position: -200% center; }
@@ -278,6 +278,9 @@ export function ZenoTypeDemo() {
           background-clip: text;
           -webkit-text-fill-color: transparent;
           animation: zenotype-shimmer 3s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .zenotype-shimmer { animation: none; }
         }
       `}</style>
 

@@ -54,8 +54,8 @@ export function HeadlinerCard({ project, media, children }: Props) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="font-mono text-[11px] tracking-wider px-2 py-0.5 rounded-full border"
-              style={{ color: project.color, borderColor: `${project.color}55`, backgroundColor: `${project.color}14` }}
+              className="font-mono text-xs tracking-wider px-2 py-0.5 rounded-full border text-[var(--sd-text)]"
+              style={{ borderColor: `${project.color}88`, backgroundColor: `${project.color}1f` }}
             >
               {tag}
             </span>

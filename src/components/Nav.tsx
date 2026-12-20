@@ -42,7 +42,7 @@ export function Nav() {
             <button
               key={link.label}
               onClick={() => scrollTo(link.target)}
-              className={`text-sm font-semibold min-h-[44px] transition-colors ${
+              className={`text-sm font-semibold min-h-[44px] min-w-[44px] px-1 transition-colors ${
                 activeSection === link.target ? 'text-[var(--sd-leaf)]' : 'text-[var(--sd-dim)] hover:text-[var(--sd-text)]'
               }`}
             >

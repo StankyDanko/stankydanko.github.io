@@ -16,7 +16,7 @@ export function NaptimesOverContent({ onPressPlay }: Props) {
         {previewTracks.map((track) => (
           <li key={track.id} className="truncate">
             {String(track.id).padStart(2, '0')}. {track.title}{' '}
-            <span className="text-[var(--sd-leaf)]/60">{track.subgenre.toLowerCase()}</span>
+            <span className="text-[var(--sd-leaf)]/75">{track.subgenre.toLowerCase()}</span>
           </li>
         ))}
       </ol>

@@ -32,7 +32,7 @@ export function About() {
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-[44px] text-[var(--sd-leaf)] font-semibold hover:underline underline-offset-4"
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-[var(--sd-leaf)] font-semibold hover:underline underline-offset-4"
               >
                 {l.label}
               </a>
