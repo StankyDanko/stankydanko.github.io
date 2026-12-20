@@ -2,10 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Luckiest Guy: the show's title letters (Apache 2.0, public/fonts/LuckiestGuy-LICENSE.txt) */
+/* Permanent Marker: the title letters, handwritten like Stanky's tape label (card p1-font;
+   Apache 2.0, public/fonts/PermanentMarker-LICENSE.txt) */
 @font-face {
-  font-family: 'Luckiest Guy';
-  src: url('/fonts/LuckiestGuy-Regular.ttf') format('truetype');
+  font-family: 'Permanent Marker';
+  src: url('/fonts/PermanentMarker-Regular.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -59,10 +60,10 @@
 @layer components {
   /* Title letters: purple fill, plum outline, leaf-green drop shadow */
   .sd-title {
-    font-family: 'Luckiest Guy', system-ui, sans-serif;
+    font-family: 'Permanent Marker', system-ui, sans-serif;
     font-weight: 400;
-    letter-spacing: 0.02em;
-    line-height: 1;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
     color: var(--sd-title-fill);
     -webkit-text-stroke: 2px var(--sd-plum);
     paint-order: stroke fill;
@@ -71,7 +72,7 @@
 
   /* Small card titles take the project's own colour */
   .sd-card-title {
-    font-family: 'Luckiest Guy', system-ui, sans-serif;
+    font-family: 'Permanent Marker', system-ui, sans-serif;
     font-weight: 400;
     letter-spacing: 0.03em;
     line-height: 1.05;
