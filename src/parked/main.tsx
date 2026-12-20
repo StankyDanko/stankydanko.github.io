@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../index.css'
-import MyceliumNetwork from './MyceliumNetwork'
+import MyceliumNetwork from '../components/MyceliumNetwork'
 import { SynthwaveLines } from './SynthwaveLines'
 import FooterCanvas from './FooterCanvas'
 

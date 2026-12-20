@@ -139,7 +139,13 @@ const layers = [
 
 // ── Main component ──────────────────────────────────────────────
 
-export default function MyceliumNetwork() {
+interface Props {
+  /** The element the circuit roots grow out from (the hero's characters). Default: upper centre. */
+  anchorRef?: React.RefObject<HTMLElement | null>
+  opacity?: number
+}
+
+export default function MyceliumNetwork({ anchorRef, opacity = 0.5 }: Props = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -148,16 +154,31 @@ export default function MyceliumNetwork() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    let W = 0, H = 0, animId: number
+    let W = 0, H = 0, animId = 0
+    let ax = 0.5, ay = 0.38 // circuit origin, as fractions of the canvas
+    let reach = 0 // anchor size in px: roots grow past its edge (0 = the original short roots)
     const noise = createNoise()
     let time = 0
 
+    // Sized to the element it sits in (the hero), not the window; sharp on high-DPI screens
     function resize() {
-      W = canvas!.width = window.innerWidth
-      H = canvas!.height = window.innerHeight
+      const host = canvas!.parentElement ?? canvas!
+      const rect = host.getBoundingClientRect()
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      W = Math.max(1, Math.round(rect.width))
+      H = Math.max(1, Math.round(rect.height))
+      canvas!.width = Math.round(W * dpr)
+      canvas!.height = Math.round(H * dpr)
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
+      const anchor = anchorRef?.current
+      if (anchor) {
+        const a = anchor.getBoundingClientRect()
+        ax = (a.left + a.width / 2 - rect.left) / W
+        ay = (a.top + a.height * 0.45 - rect.top) / H
+        reach = Math.max(a.width, a.height) * 0.5
+      }
     }
     resize()
-    window.addEventListener('resize', resize)
 
     // ── Create spores ───────────────────────────────────────────
 
@@ -214,21 +235,27 @@ export default function MyceliumNetwork() {
     // ── Create circuit traces (A) ───────────────────────────────
     // These grow from center area like veins from the logo
 
+    function traceLength() {
+      return reach ? reach * (1.1 + Math.random() * 0.9) : 80 + Math.random() * 160
+    }
+
     function createCircuitTraces(): CircuitSegment[] {
       const traces: CircuitSegment[] = []
-      const cx = W / 2, cy = H * 0.38 // center near hero area
+      const cx = W * ax, cy = H * ay // center near hero area
 
-      for (let i = 0; i < 6; i++) {
-        const angle = (i / 6) * Math.PI * 2 + (Math.random() - 0.5) * 0.4
-        const length = 80 + Math.random() * 160
-        const segments = 3 + Math.floor(Math.random() * 3)
+      const n = reach ? 12 : 6
+      for (let i = 0; i < n; i++) {
+        const angle = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.4
+        const length = traceLength()
+        const segments = reach ? 4 + Math.floor(Math.random() * 3) : 3 + Math.floor(Math.random() * 3)
         const points: { x: number; y: number }[] = [{ x: cx, y: cy }]
 
         let curAngle = angle
         let curX = cx, curY = cy
 
         for (let s = 0; s < segments; s++) {
-          const segLen = length / segments
+          // Anchored: the first run goes straight out past the characters' edge, then the root branches
+          const segLen = reach && s === 0 ? reach * 0.85 : length / segments
           // Circuit traces go straight then turn 90°
           curX += Math.cos(curAngle) * segLen
           curY += Math.sin(curAngle) * segLen
@@ -239,7 +266,7 @@ export default function MyceliumNetwork() {
 
         traces.push({
           points,
-          opacity: 0.15 + Math.random() * 0.2,
+          opacity: reach ? 0.35 + Math.random() * 0.25 : 0.15 + Math.random() * 0.2,
           growProgress: 0,
           growSpeed: 0.003 + Math.random() * 0.004,
           color: pickGreen(),
@@ -558,51 +585,84 @@ export default function MyceliumNetwork() {
           seg.growProgress = 0
           seg.growSpeed = 0.003 + Math.random() * 0.004
           // Regenerate path from center
-          const cx = W / 2, cy = H * 0.38
+          const cx = W * ax, cy = H * ay
           let curAngle = Math.random() * Math.PI * 2
           let curX = cx, curY = cy
           seg.points = [{ x: cx, y: cy }]
-          const segments = 3 + Math.floor(Math.random() * 3)
-          const length = 80 + Math.random() * 160
+          const segments = reach ? 4 + Math.floor(Math.random() * 3) : 3 + Math.floor(Math.random() * 3)
+          const length = traceLength()
           for (let s = 0; s < segments; s++) {
-            const segLen = length / segments
+            const segLen = reach && s === 0 ? reach * 0.85 : length / segments
             curX += Math.cos(curAngle) * segLen
             curY += Math.sin(curAngle) * segLen
             seg.points.push({ x: curX, y: curY })
             curAngle += (Math.random() > 0.5 ? 1 : -1) * (Math.PI / 2) + (Math.random() - 0.5) * 0.3
           }
           seg.color = pickGreen()
-          seg.opacity = 0.15 + Math.random() * 0.2
+          seg.opacity = reach ? 0.35 + Math.random() * 0.25 : 0.15 + Math.random() * 0.2
         }
       }
 
-      animId = requestAnimationFrame(draw)
+      if (running) animId = requestAnimationFrame(draw)
     }
 
-    draw()
+    // Reduced motion: grow the network for a few seconds off screen, then show one still frame
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let running = false
+    let onScreen = true
 
-    // Handle resize for circuit traces
+    function start() {
+      if (running || reduce || !onScreen || document.hidden) return
+      running = true
+      animId = requestAnimationFrame(draw)
+    }
+    function stop() {
+      running = false
+      cancelAnimationFrame(animId)
+    }
+
+    if (reduce) {
+      for (let i = 0; i < 240; i++) draw()
+    } else {
+      start()
+    }
+
+    // Re-fit when the hero changes size
     const onResize = () => {
       resize()
       circuits = createCircuitTraces()
       for (const t of tendrils) {
         t.baseY = H - 20 - tendrils.indexOf(t) * 14
       }
+      if (reduce) for (let i = 0; i < 240; i++) draw()
     }
-    window.removeEventListener('resize', resize) // remove the simple one
-    window.addEventListener('resize', onResize)
+    const ro = new ResizeObserver(onResize)
+    ro.observe(canvas.parentElement ?? canvas)
+
+    // Pause while scrolled away or in a background tab
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      if (onScreen) start()
+      else stop()
+    })
+    io.observe(canvas)
+    const onVisibility = () => (document.hidden ? stop() : start())
+    document.addEventListener('visibilitychange', onVisibility)
 
     return () => {
-      window.removeEventListener('resize', onResize)
-      cancelAnimationFrame(animId)
+      stop()
+      ro.disconnect()
+      io.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [])
+  }, [anchorRef])
 
   return (
     <canvas
       ref={canvasRef}
-      className="absolute top-0 left-0 w-full h-full"
-      style={{ zIndex: 0, opacity: 0.5 }}
+      aria-hidden="true"
+      className="absolute top-0 left-0 w-full h-full pointer-events-none"
+      style={{ zIndex: 0, opacity }}
     />
   )
 }
