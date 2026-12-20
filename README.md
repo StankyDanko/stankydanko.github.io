@@ -1,48 +1,39 @@
-# StankyDanko
+# Danko's workshop
 
-Personal portfolio and creative showcase. A dark, synthwave-aesthetic single-page site featuring headliner projects, a garden of smaller works, and an interactive album player.
+I build things, mostly at night. Stanky leans at the monitor and tells me how they smell. This repo is the site where
+the work lives: **[stankydanko.github.io](https://stankydanko.github.io/)**.
 
-**Live:** [stankydanko.github.io](https://stankydanko.github.io/)
+Stanky is a pot plant, and a loud one. You can meet both of us on
+[The StankyDanko Show](https://youtube.com/@StankyDanko) and at [cloudfunder.org](https://cloudfunder.org).
 
-## Features
+## What's on the page
 
-- Headliner project cards (Naptime's Over, OMNI, ZenoType) with expandable details
-- Garden grid of smaller projects (SouthernSky, Star Catcher, video-fx, Local AI Rig)
-- In-app album player (17-track Naptime's Over)
-- Canvas-based animations (mycelium network, synthwave lines, footer particles)
-- Scroll-triggered reveals via Framer Motion
-- JetBrains Mono monospace typography throughout
+- **The work:** every project I've shipped or I'm building, one card each with its picture, its links and one line
+  from Stanky. The list lives in `src/data/projects.ts`.
+- **Stanky's garden:** smaller projects and seeds.
+- **Naptime's Over:** the heavy metal nursery rhyme album, playable right on the page.
+- **Meet Stanky** and **Hi, I'm Danko:** who we are.
+- **The mycelium network:** Stanky's roots, moving behind the two of us.
 
-## Stack
+## Build it
 
-React 19 + TypeScript + Vite 7 + Tailwind CSS 3.4 + Framer Motion 12.
-
-## Setup
+React 19, TypeScript, Vite 7, Tailwind CSS 3.4 and Framer Motion 12, on Node 20.
 
 ```bash
 npm install
-npm run dev       # Vite dev server with HMR
-npm run build     # Production build → dist/
-npm run preview   # Preview production build
+npm run dev       # dev server with hot reload
+npm run build     # type-check and build to dist/
+npm run preview   # serve the built site
+npm run lint      # ESLint
 ```
 
-## Deployment
+A push to `main` builds and deploys the site to GitHub Pages (`.github/workflows/`).
 
-Push to `main` triggers GitHub Actions → builds → deploys to `gh-pages` branch → live on GitHub Pages. No manual deploy needed.
+## Look and feel
 
-## Design
+The site wears the show's look: plum outlines, stink clouds, Permanent Marker titles in green with a purple shadow.
+Fonts, colours, sizes and the animation are written down in [`docs/DESIGN-LANGUAGE.md`](docs/DESIGN-LANGUAGE.md).
 
-Dark synthwave aesthetic with custom brand palette:
+## Licence
 
-| Color | Hex | Usage |
-|-------|-----|-------|
-| Dark | `#0A0710` | Background |
-| Green | `#4ADE80` | Primary accent |
-| Purple | `#9333EA` | Secondary accent |
-| Cyan | `#06B6D4` | Highlights |
-| Orange | `#f47215` | Album accent |
-| Blue | `#58a6ff` | OMNI accent |
-
-## License
-
-MIT
+Code: MIT. The title font, Permanent Marker, is Apache 2.0 (`public/fonts/PermanentMarker-LICENSE.txt`).

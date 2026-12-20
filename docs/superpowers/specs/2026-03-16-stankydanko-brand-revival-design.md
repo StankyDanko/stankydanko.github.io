@@ -1,3 +1,7 @@
+> **History, superseded 2026-12-20.** This spec built the March 2026 synthwave site. The site is now Danko's
+> workshop in The StankyDanko Show's look: see `docs/DESIGN-LANGUAGE.md` and `CLAUDE.md`. Kept as the record of the
+> earlier design; do not build from it.
+
 # StankyDanko Portfolio — Brand Revival Design Spec
 
 **Date:** 2026-03-16
