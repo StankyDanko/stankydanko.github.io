@@ -187,7 +187,7 @@ export function ZenoTypeDemo() {
       ref={containerRef}
       role="presentation"
       aria-hidden="true"
-      className="relative w-full aspect-video rounded-lg border border-slate-800 bg-[#090e17] overflow-hidden select-none"
+      className="relative w-full aspect-video bg-[#090e17] overflow-hidden select-none"
     >
       {/* Neural thread label */}
       <div className="absolute top-3 left-3 z-10">

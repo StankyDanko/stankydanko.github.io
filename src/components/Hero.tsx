@@ -1,81 +1,56 @@
-import { motion } from 'framer-motion'
-import MyceliumNetwork from '../parked/MyceliumNetwork'
+import { motion, useReducedMotion } from 'framer-motion'
 
 export function Hero() {
+  const reduce = useReducedMotion()
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-16 overflow-hidden">
-      {/* Mycelium network canvas — behind everything */}
-      <MyceliumNetwork />
-
-      {/* Ambient glow orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-green-900/8 rounded-full blur-[100px]" />
-      </div>
-
-      {/* Fade to dark at bottom edge */}
-      <div
-        className="absolute bottom-0 left-0 w-full h-[80px] z-[1] pointer-events-none"
-        style={{ background: 'linear-gradient(to bottom, transparent 0%, #0A0710 100%)' }}
-      />
-
-      <div className="relative z-[2] text-center px-4">
-        {/* Avatar with breathing glow */}
+    <header
+      className="relative pt-20 sm:pt-24"
+      style={{ background: 'radial-gradient(1100px 620px at 72% 20%, var(--sd-night-glow), transparent 70%)' }}
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 grid md:grid-cols-[1.1fr_0.9fr] gap-6 md:gap-8 items-end">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="min-w-0 pb-24 md:pb-28 order-2 md:order-1"
+        >
+          <h1 className="sd-title text-[clamp(52px,8vw,96px)] mb-6">
+            Danko's
+            <br />
+            workshop
+          </h1>
+          <p className="text-[clamp(17px,1.6vw,20px)] leading-relaxed max-w-[34ch] mb-7">
+            I build things, mostly at night. Stanky leans at the monitor and tells me how they smell. Ever since he
+            showed up, they work.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a href="#work" className="sd-btn sd-btn-primary">
+              See the work
+            </a>
+            <a href="#show" className="sd-btn sd-btn-ghost">
+              Meet Stanky
+            </a>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto mb-8 relative"
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          className="min-w-0 order-1 md:order-2 max-w-[440px] md:max-w-none mx-auto w-full"
         >
-          {/* Green glow behind avatar — breathing pulse */}
-          <div
-            className="absolute rounded-full blur-3xl animate-pulse-glow pointer-events-none"
-            style={{
-              width: '280px', height: '280px',
-              left: '50%', top: '50%', transform: 'translate(-50%, -50%)',
-              background: 'radial-gradient(circle, rgba(74, 222, 128, 0.15) 0%, rgba(74, 222, 128, 0.04) 50%, transparent 70%)',
-            }}
-          />
           <img
-            src="/images/danko-hero.jpg"
-            alt="StankyDanko — botanical cyberpunk character"
-            className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover mx-auto shadow-glow ring-2 ring-brand-green/30"
+            src="/images/show/pair.webp"
+            alt="Stanky, a loud pot plant in headphones, singing beside Danko, who sips coffee with his eyes closed"
+            width={892}
+            height={747}
+            className="w-full h-auto block"
           />
-        </motion.div>
-
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-4xl sm:text-5xl font-bold text-brand-text tracking-tight mb-3"
-        >
-          STANKYDANKO
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-brand-purple text-sm tracking-[0.25em] mb-8"
-        >
-          CODE · MUSIC · CHAOS
-        </motion.p>
-
-        {/* Bio — 4 lines */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="text-brand-subtle text-base sm:text-lg leading-loose max-w-lg mx-auto"
-        >
-          <p>Builder of intelligence systems.</p>
-          <p>Producer of heavy metal nursery rhymes.</p>
-          <p>Grower of digital gardens.</p>
-          <p className="text-brand-green/60">Misfits, dreamers, and coders welcome.</p>
         </motion.div>
       </div>
-    </section>
+
+      <div className="sd-clouds relative z-[2] -mt-14" aria-hidden="true" />
+    </header>
   )
 }

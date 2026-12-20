@@ -49,7 +49,7 @@ export function AlbumPlayer(props: Props) {
         <img src="/images/album-cover.jpg" alt="Album art" className="w-10 h-10 rounded flex-shrink-0" />
         <div className="flex-1 min-w-0">
           <p className="text-xs text-brand-text truncate">{currentTrack.title}</p>
-          <p className="text-[10px] text-[#f47215]">Naptime's Over — Track {String(trackIndex + 1).padStart(2, '0')}</p>
+          <p className="text-[10px] text-[#f47215]">Naptime's Over, track {String(trackIndex + 1).padStart(2, '0')}</p>
         </div>
         <button onClick={(e) => { e.stopPropagation(); togglePlay() }} className="w-10 h-10 flex items-center justify-center" aria-label={isPlaying ? 'Pause' : 'Play'}>
           <div className="w-8 h-8 rounded-full bg-[#f47215] flex items-center justify-center text-brand-dark text-sm">
@@ -66,7 +66,7 @@ export function AlbumPlayer(props: Props) {
             <img src="/images/album-cover.jpg" alt="Album art" className="w-12 h-12 rounded flex-shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-sm text-brand-text truncate">{currentTrack.title}</p>
-              <p className="text-[10px] text-[#f47215]">Naptime's Over — Track {String(trackIndex + 1).padStart(2, '0')}</p>
+              <p className="text-[10px] text-[#f47215]">Naptime's Over, track {String(trackIndex + 1).padStart(2, '0')}</p>
             </div>
           </div>
           <div className="flex items-center justify-center gap-6 mb-3">
@@ -92,7 +92,7 @@ export function AlbumPlayer(props: Props) {
 
         <div className="w-48 min-w-0">
           <p className="text-xs text-brand-text truncate">{currentTrack.title}</p>
-          <p className="text-[10px] text-[#f47215]">Naptime's Over — Track {String(trackIndex + 1).padStart(2, '0')}</p>
+          <p className="text-[10px] text-[#f47215]">Naptime's Over, track {String(trackIndex + 1).padStart(2, '0')}</p>
         </div>
 
         <div className="flex items-center gap-3">
