@@ -19,7 +19,6 @@ The look and every value behind it: `docs/DESIGN-LANGUAGE.md`.
       project, and the animation there needs its script policy changed first (his call).
 - [ ] Patreon link, once Justin says its page is ready.
 - [ ] Follow the show: when the origin story is written, check the hero line and the Meet Stanky text against it.
-- [ ] A LICENSE file: the README says MIT, but the repo has no LICENSE file yet (his call).
 
 ## Non-goals
 

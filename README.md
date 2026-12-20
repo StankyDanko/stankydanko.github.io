@@ -36,4 +36,4 @@ Fonts, colours, sizes and the animation are written down in [`docs/DESIGN-LANGUA
 
 ## Licence
 
-Code: MIT. The title font, Permanent Marker, is Apache 2.0 (`public/fonts/PermanentMarker-LICENSE.txt`).
+All rights reserved. The title font, Permanent Marker, is Apache 2.0 (`public/fonts/PermanentMarker-LICENSE.txt`).
