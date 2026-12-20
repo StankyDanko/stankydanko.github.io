@@ -1,3 +1,6 @@
+import { useRef } from 'react'
+import MyceliumNetwork from './MyceliumNetwork'
+
 const links = [
   { label: 'Watch on YouTube', url: 'https://youtube.com/@StankyDanko', primary: true },
   { label: 'cloudfunder.org', url: 'https://cloudfunder.org' },
@@ -5,12 +8,20 @@ const links = [
 ]
 
 export function Show() {
+  const artRef = useRef<HTMLImageElement>(null)
+
   return (
     <section id="show" className="relative scroll-mt-20">
       <div className="sd-clouds" aria-hidden="true" />
-      <div style={{ background: 'radial-gradient(900px 500px at 30% 40%, var(--sd-night-glow), transparent 70%)' }}>
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 py-14 grid md:grid-cols-[0.8fr_1.2fr] gap-8 md:gap-12 items-center">
+      <div
+        className="relative overflow-hidden"
+        style={{ background: 'radial-gradient(900px 500px at 30% 40%, var(--sd-night-glow), transparent 70%)' }}
+      >
+        {/* Stanky's roots again, growing out from behind the two of them at the desk */}
+        <MyceliumNetwork anchorRef={artRef} opacity={0.9} />
+        <div className="relative z-[1] max-w-6xl mx-auto px-5 sm:px-6 py-14 grid md:grid-cols-[0.8fr_1.2fr] gap-8 md:gap-12 items-center">
           <img
+            ref={artRef}
             src="/images/show/at-the-desk.webp"
             alt="Stanky in his pot by the glowing monitor, phone in hand, and Danko beside him in a purple hoodie with a mug of coffee"
             width={832}

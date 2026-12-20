@@ -37,6 +37,9 @@ export function Hero() {
             <a href="#show" className="sd-btn sd-btn-ghost">
               Meet Stanky
             </a>
+            <a href="#about" className="sd-btn sd-btn-ghost">
+              Meet Danko
+            </a>
           </div>
         </motion.div>
 
