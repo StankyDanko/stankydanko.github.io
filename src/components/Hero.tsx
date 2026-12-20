@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import MyceliumNetwork from './MyceliumNetwork'
+import MyceliumNetwork from '../parked/MyceliumNetwork'
 
 export function Hero() {
   return (
