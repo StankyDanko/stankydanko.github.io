@@ -28,7 +28,7 @@ export const headliners: HeadlinerProject[] = [
     description: 'What happens when a sentient plant decides nursery rhymes need more distortion. 17 tracks of thrash, doom, power metal, and gothic fury, from "Do Your Ears Hang Low" to "Happy Birthday."',
     color: '#f47215',
     tags: ['ALBUM'],
-    links: [{ label: 'Press Play', url: '#album', primary: true }],
+    media: { type: 'image', src: '/images/album-cover.jpg', alt: "Naptime's Over album cover: a teddy bear on a throne of guitars, cribs on fire" },
   },
   {
     id: 'omni',
