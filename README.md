@@ -6,7 +6,14 @@ the work lives: **[stankydanko.github.io](https://stankydanko.github.io/)**.
 Stanky is a pot plant, and a loud one. You can meet both of us on
 [The StankyDanko Show](https://youtube.com/@StankyDanko) and at [cloudfunder.org](https://cloudfunder.org).
 
-## What's on the page
+## Two pages
+
+- **The front page** is the lantern boat: one evening with what I built. It is a finished page, `public/index.html`,
+  with its two pictures beside it. Do not edit it here; it is built somewhere else and copied in.
+- **The workshop**, at [/workshop/](https://stankydanko.github.io/workshop/), is everything below. An old address
+  such as `/#naptimes-over` still finds its place there.
+
+## What's on the workshop page
 
 - **The work:** every project I've shipped or I'm building, one card each with its picture, its links and one line
   from Stanky. The list lives in `src/data/projects.ts`.

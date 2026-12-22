@@ -22,7 +22,7 @@ The look comes from The StankyDanko Show: its palette and art are in `~/projects
 |---|---|---|---|
 | Titles (`.sd-title`, `.sd-card-title`) | Permanent Marker | `public/fonts/PermanentMarker-Regular.ttf`, self-hosted | Apache 2.0, `public/fonts/PermanentMarker-LICENSE.txt` |
 | Body | the system sans (`system-ui`, Tailwind `font-sans`) | no download | none needed |
-| Labels, tags, eyebrows (`.sd-label`, `.sd-eyebrow`) | JetBrains Mono | Google Fonts link in `index.html` | OFL |
+| Labels, tags, eyebrows (`.sd-label`, `.sd-eyebrow`) | JetBrains Mono | Google Fonts link in `workshop/index.html` | OFL |
 
 Sizes (fluid, `clamp`):
 

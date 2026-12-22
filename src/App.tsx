@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { HeadlinerCard } from './components/Headliners/HeadlinerCard'
@@ -13,6 +14,12 @@ import { headliners } from './data/projects'
 
 export default function App() {
   const player = useAudioPlayer()
+
+  // The browser looks for #naptimes-over before this page is drawn, so go there once it is.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView()
+  }, [])
 
   return (
     <div className="min-h-[100svh] pb-20">

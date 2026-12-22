@@ -40,6 +40,9 @@ export function Hero() {
             <a href="#about" className="sd-btn sd-btn-ghost">
               Meet Danko
             </a>
+            <a href="/" className="sd-btn sd-btn-ghost">
+              Ride the boat
+            </a>
           </div>
         </motion.div>
 

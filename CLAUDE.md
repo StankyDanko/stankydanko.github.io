@@ -6,7 +6,8 @@ each one.
 
 | | |
 |---|---|
-| **Live** | https://stankydanko.github.io/ |
+| **Live** | https://stankydanko.github.io/ (the lantern boat), https://stankydanko.github.io/workshop/ (this site) |
+| **Front page** | `public/index.html`, built in `~/projects/dankmire-boat` (private): `node build.mjs`, then `node tools/public.mjs <this checkout>`. Never edit the copy here |
 | **Repo** | https://github.com/StankyDanko/stankydanko.github.io (**PUBLIC**) |
 | **Deploy** | A push to `main` runs `.github/workflows/deploy.yml`, which publishes to GitHub Pages in about 2 minutes |
 | **The show** | `~/projects/stankydanko-show/` (universe, art, brand, accounts) |
@@ -54,7 +55,7 @@ npm run lint      # ESLint
 
 Stack: React 19, TypeScript 5.9 (strict), Vite 7, Tailwind CSS 3.4, Framer Motion 12, Node 20.
 
-## Page, top to bottom
+## The workshop page, top to bottom (`workshop/index.html`)
 
 | Section | Component | Anchor |
 |---|---|---|
